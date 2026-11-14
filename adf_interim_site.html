@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ADF Interim — Personnel pour vos besoins professionnels. Un tarif unique de 18 € par heure, charges sociales et assurance incluses.">
+  <meta name="theme-color" content="#101f3d">
+  <title>ADF Interim | Du personnel, un tarif clair : 18 €/h</title>
+  <style>
+    :root {
+      --navy:#101f3d; --navy2:#192f55; --gold:#f2bd42; --cream:#f7f5ef;
+      --ink:#18243a; --muted:#647087; --white:#fff;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; color:var(--ink); background:var(--cream); }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1160px, calc(100% - 44px)); margin:auto; }
+    header { position:absolute; inset:0 0 auto; z-index:5; color:white; }
+    .nav { height:88px; display:flex; align-items:center; justify-content:space-between; }
+    .brand { font-size:1.7rem; font-weight:850; letter-spacing:-1.4px; }
+    .brand span { color:var(--gold); }
+    .navlinks { display:flex; gap:30px; align-items:center; font-size:.92rem; font-weight:650; }
+    .navlinks a:not(.nav-cta) { opacity:.88; }
+    .navlinks a:hover { color:var(--gold); }
+    .nav-cta { border:1px solid rgba(255,255,255,.55); padding:12px 19px; border-radius:99px; }
+    .hero { position:relative; overflow:hidden; min-height:700px; color:white; background:
+      radial-gradient(ellipse at 78% 34%, rgba(242,189,66,.19), transparent 31%),
+      linear-gradient(115deg, #0c1931 0%, #152b4e 58%, #203c64 100%); }
+    .hero:after { content:""; position:absolute; width:560px; height:560px; border:1px solid rgba(255,255,255,.09); border-radius:50%; right:-130px; top:100px; box-shadow:0 0 0 55px rgba(255,255,255,.025),0 0 0 110px rgba(255,255,255,.02); }
+    .hero-inner { position:relative; z-index:1; padding:165px 0 90px; display:grid; grid-template-columns:1.12fr .88fr; gap:55px; align-items:center; }
+    .eyebrow { display:inline-flex; align-items:center; gap:10px; color:var(--gold); text-transform:uppercase; letter-spacing:2.2px; font-size:.75rem; font-weight:800; }
+    .eyebrow:before { content:""; width:28px; height:2px; background:var(--gold); }
+    h1 { font-size:clamp(3.2rem, 6.4vw, 5.8rem); line-height:.98; letter-spacing:-4px; margin:23px 0 22px; max-width:680px; }
+    h1 em { color:var(--gold); font-style:normal; }
+    .hero-copy { color:#d7deea; font-size:1.12rem; line-height:1.75; max-width:570px; }
+    .actions { display:flex; gap:14px; flex-wrap:wrap; margin-top:34px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:15px 23px; border-radius:7px; font-weight:800; transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-3px); }
+    .btn-gold { background:var(--gold); color:var(--navy); }
+    .btn-outline { border:1px solid rgba(255,255,255,.45); color:white; }
+    .price-card { position:relative; z-index:1; padding:38px; border:1px solid rgba(255,255,255,.17); border-radius:18px; background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.055)); box-shadow:0 28px 80px rgba(0,0,0,.2); backdrop-filter:blur(8px); }
+    .price-label { color:#dce3ef; text-transform:uppercase; letter-spacing:2px; font-size:.76rem; font-weight:800; }
+    .price { font-size:clamp(4rem,7vw,6rem); line-height:1; font-weight:900; letter-spacing:-4px; margin:15px 0 5px; }
+    .price small { font-size:1.4rem; letter-spacing:0; color:var(--gold); }
+    .price-note { color:#dce3ef; line-height:1.6; }
+    .price-rule { height:1px; background:rgba(255,255,255,.2); margin:26px 0 20px; }
+    .included { display:flex; gap:12px; align-items:flex-start; color:#fff; margin:13px 0; font-size:.96rem; }
+    .check { color:var(--gold); font-weight:900; }
+    section { padding:100px 0; }
+    .section-kicker { color:#a67817; font-size:.75rem; font-weight:850; letter-spacing:2px; text-transform:uppercase; }
+    h2 { color:var(--navy); font-size:clamp(2.2rem,4vw,3.4rem); letter-spacing:-1.8px; line-height:1.08; margin:14px 0 18px; }
+    .intro { max-width:650px; color:var(--muted); line-height:1.75; font-size:1.05rem; }
+    .services { background:#fff; }
+    .service-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:17px; margin-top:48px; }
+    .service { min-height:220px; padding:27px 23px; border:1px solid #e8eaf0; border-radius:12px; background:#fff; transition:transform .22s, box-shadow .22s; }
+    .service:hover { transform:translateY(-6px); box-shadow:0 18px 35px rgba(16,31,61,.09); }
+    .service-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:12px; background:#fff4d8; color:#8b6416; font-size:1.45rem; }
+    .service h3 { margin:22px 0 9px; color:var(--navy); font-size:1.08rem; }
+    .service p { margin:0; color:var(--muted); font-size:.92rem; line-height:1.6; }
+    .promise { background:var(--cream); }
+    .promise-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+    .promise-panel { padding:35px; background:var(--navy); color:white; border-radius:16px; }
+    .promise-panel h3 { font-size:1.55rem; margin:0 0 18px; }
+    .promise-panel p { color:#d8dfeb; line-height:1.75; margin:0; }
+    .promise-list { display:grid; gap:18px; margin-top:28px; }
+    .promise-item { display:flex; gap:14px; align-items:flex-start; }
+    .promise-item b { display:block; color:var(--navy); margin-bottom:4px; }
+    .promise-item span { color:var(--muted); font-size:.94rem; line-height:1.55; }
+    .promise-item .check { font-size:1.2rem; }
+    .contact { color:white; background:linear-gradient(120deg,#101f3d,#1c365d); }
+    .contact h2 { color:white; }
+    .contact .intro { color:#d4dceb; }
+    .contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+    .contact-card { padding:32px; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); border-radius:14px; }
+    .contact-row { display:flex; gap:16px; align-items:center; padding:15px 0; border-bottom:1px solid rgba(255,255,255,.14); }
+    .contact-row:last-child { border:0; }
+    .contact-icon { width:43px; height:43px; display:grid; place-items:center; border-radius:10px; background:rgba(242,189,66,.16); color:var(--gold); font-size:1.2rem; }
+    .contact-row small { display:block; color:#b9c5d7; margin-bottom:4px; }
+    .contact-row strong { font-size:1.03rem; overflow-wrap:anywhere; }
+    footer { background:#0a1529; color:#aebbd0; padding:25px 0; font-size:.86rem; }
+    .footer-inner { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+    .footer-brand { color:white; font-weight:850; }
+    .footer-brand span { color:var(--gold); }
+    @media(max-width:850px) {
+      .hero-inner { grid-template-columns:1fr; padding-top:145px; gap:38px; }
+      .hero { min-height:auto; }
+      .price-card { max-width:520px; }
+      .service-grid { grid-template-columns:repeat(2,1fr); }
+      .promise-grid,.contact-grid { grid-template-columns:1fr; gap:35px; }
+      section { padding:76px 0; }
+    }
+    @media(max-width:560px) {
+      .wrap { width:min(100% - 32px,1160px); }
+      .nav { height:72px; }
+      .brand { font-size:1.4rem; }
+      .navlinks { gap:12px; font-size:.82rem; }
+      .navlinks a:not(.nav-cta) { display:none; }
+      .nav-cta { padding:10px 13px; }
+      .hero-inner { padding:125px 0 65px; }
+      h1 { letter-spacing:-2.5px; }
+      .hero-copy { font-size:1rem; }
+      .price-card { padding:27px; }
+      .service-grid { grid-template-columns:1fr; }
+      .service { min-height:0; }
+      .promise-panel,.contact-card { padding:25px; }
+      .footer-inner { display:block; }
+      .footer-inner > * { margin:7px 0; }
+    }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*:before,*:after{transition:none!important} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="ADF Interim, accueil">ADF <span>INTERIM</span></a>
+      <nav class="navlinks" aria-label="Navigation principale">
+        <a href="#services">Nos services</a>
+        <a href="#tarif">Notre tarif</a>
+        <a class="nav-cta" href="#contact">Nous contacter ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-inner">
+        <div>
+          <div class="eyebrow">Votre partenaire en personnel</div>
+          <h1>Les bonnes personnes.<br><em>Le bon tarif.</em></h1>
+          <p class="hero-copy">ADF Interim vous propose du personnel pour répondre à vos besoins professionnels : entretien, nettoyage, cuisine et assistance technique. Une solution simple, avec un tarif horaire clair.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="mailto:ouvriers@gmail.com">Demander des informations&nbsp; ↗</a>
+            <a class="btn btn-outline" href="tel:0980090441">☎ &nbsp;0980090441</a>
+          </div>
+        </div>
+        <aside class="price-card" id="tarif">
+          <div class="price-label">Un tarif unique et transparent</div>
+          <div class="price">18 €<small> / heure</small></div>
+          <div class="price-note">Toutes taxes comprises, selon les conditions de facturation.</div>
+          <div class="price-rule"></div>
+          <div class="included"><span class="check">✓</span><span>Charges sociales incluses</span></div>
+          <div class="included"><span class="check">✓</span><span>Assurance incluse</span></div>
+          <div class="included"><span class="check">✓</span><span>Un coût horaire clairement annoncé</span></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-kicker">Nos domaines d’intervention</div>
+        <h2>Du personnel adapté<br>à votre activité.</h2>
+        <p class="intro">Nous proposons des profils polonais et ukrainiens pour les métiers de l’entretien et de la technique, ainsi que du personnel francophone pour la cuisine.</p>
+        <div class="service-grid">
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">✧</div>
+            <h3>Femmes de ménage</h3>
+            <p>Un service de nettoyage soigné pour vos locaux et vos espaces professionnels.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">⌂</div>
+            <h3>Agents d’entretien</h3>
+            <p>Du personnel pour l’entretien régulier et la propreté de vos établissements.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">⚙</div>
+            <h3>Techniciens</h3>
+            <p>Des profils techniques polonais et ukrainiens selon vos besoins.</p>
+          </article>
+          <article class="service">
+            <div class="service-icon" aria-hidden="true">♨</div>
+            <h3>Plongeurs & commis</h3>
+            <p>Du personnel francophone pour renforcer vos équipes en cuisine.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="promise">
+      <div class="wrap promise-grid">
+        <div>
+          <div class="section-kicker">La simplicité avant tout</div>
+          <h2>Un prix clair.<br>Pas de surprise.</h2>
+          <p class="intro">Notre offre est conçue pour vous donner une meilleure visibilité sur le coût de votre personnel. Le tarif annoncé est de 18 € par heure, toutes taxes comprises, avec les charges sociales et l’assurance incluses.</p>
+          <div class="promise-list">
+            <div class="promise-item"><span class="check">✓</span><div><b>Un tarif horaire fixe</b><span>18 € par heure, toutes taxes comprises.</span></div></div>
+            <div class="promise-item"><span class="check">✓</span><div><b>Charges sociales incluses</b><span>Les charges sociales sont comprises dans le tarif annoncé.</span></div></div>
+            <div class="promise-item"><span class="check">✓</span><div><b>Assurance incluse</b><span>Le coût de l’assurance est également compris.</span></div></div>
+          </div>
+        </div>
+        <aside class="promise-panel">
+          <h3>Besoin de renforcer votre équipe&nbsp;?</h3>
+          <p>Présentez-nous votre besoin et le type de personnel recherché. Contactez ADF Interim pour échanger sur votre demande et obtenir des informations.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="mailto:ouvriers@gmail.com">Écrivez-nous&nbsp; ↗</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <div class="section-kicker">Parlons de vos besoins</div>
+          <h2>Contactez<br>ADF Interim.</h2>
+          <p class="intro">Nous serons heureux d’échanger avec vous au sujet de vos besoins en personnel.</p>
+        </div>
+        <div class="contact-card">
+          <a class="contact-row" href="tel:0980090441">
+            <span class="contact-icon" aria-hidden="true">☎</span>
+            <span><small>Téléphone</small><strong>0980090441</strong></span>
+          </a>
+          <a class="contact-row" href="mailto:ouvriers@gmail.com">
+            <span class="contact-icon" aria-hidden="true">✉</span>
+            <span><small>E-mail</small><strong>ouvriers@gmail.com</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">ADF <span>INTERIM</span></div>
+      <div>Personnel professionnel · Tarif annoncé : 18 €/h</div>
+      <div>© <span id="year">2026</span> ADF Interim</div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
